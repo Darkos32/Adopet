@@ -6,14 +6,16 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
+import com.google.gson.Gson;
+
 public class ClientHTTP {
     HttpClient client = HttpClient.newHttpClient();
 
-    public HttpResponse<String> handleRequest(String uri, String method, String body)         throws IOException, InterruptedException {
-
+    public HttpResponse<String> handleRequest(String uri, String method, Object body)         throws IOException, InterruptedException {
+        Gson jsonParser = new Gson();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(uri))
-                .method(method, HttpRequest.BodyPublishers.ofString(body))
+                .method(method, HttpRequest.BodyPublishers.ofString(jsonParser.toJson(body).toString()))
                 .build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         return response;
