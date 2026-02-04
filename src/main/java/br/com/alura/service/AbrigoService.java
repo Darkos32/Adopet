@@ -1,7 +1,7 @@
 package br.com.alura.service;
 
 import java.io.IOException;
-import java.lang.management.ThreadInfo;
+
 import java.net.http.HttpResponse;
 import java.util.Scanner;
 
@@ -11,6 +11,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import br.com.alura.client.ClientHTTP;
+import br.com.alura.domain.Abrigo;
 
 public class AbrigoService {
     ClientHTTP client;
@@ -38,12 +39,9 @@ public class AbrigoService {
         System.out.println("Digite o email do abrigo:");
         String email = new Scanner(System.in).nextLine();
 
-        JsonObject json = new JsonObject();
-        json.addProperty("nome", nome);
-        json.addProperty("telefone", telefone);
-        json.addProperty("email", email);
+        Abrigo abrigo = new Abrigo(nome, telefone, email);
 
-        HttpResponse<String> response = this.client.handleRequest("http://localhost:8080/abrigos", "GET", json.toString());
+        HttpResponse<String> response = this.client.handleRequest("http://localhost:8080/abrigos", "GET", abrigo);
         int statusCode = response.statusCode();
         String responseBody = response.body();
         if (statusCode == 200) {
