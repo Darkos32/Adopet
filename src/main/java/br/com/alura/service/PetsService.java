@@ -12,6 +12,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import br.com.alura.client.ClientHTTP;
+import br.com.alura.domain.Pet;
 
 public class PetsService {
     ClientHTTP client;
@@ -69,19 +70,14 @@ public class PetsService {
             String cor = campos[4];
             Float peso = Float.parseFloat(campos[5]);
 
-            JsonObject json = new JsonObject();
-            json.addProperty("tipo", tipo.toUpperCase());
-            json.addProperty("nome", nome);
-            json.addProperty("raca", raca);
-            json.addProperty("idade", idade);
-            json.addProperty("cor", cor);
-            json.addProperty("peso", peso);
+            Pet pet = new Pet(nome, tipo, raca, idade, cor, peso);
+
 
             
             String uri = "http://localhost:8080/abrigos/" + idOuNome + "/pets";
             
 
-            HttpResponse<String> response = this.client.handleRequest(uri, "POST", json.toString());
+            HttpResponse<String> response = this.client.handleRequest(uri, "POST", pet);
             int statusCode = response.statusCode();
             String responseBody = response.body();
             if (statusCode == 200) {
