@@ -5,10 +5,10 @@ import java.io.IOException;
 import java.net.http.HttpResponse;
 import java.util.Scanner;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+
+
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import br.com.alura.client.ClientHTTP;
 import br.com.alura.domain.Abrigo;
@@ -21,12 +21,12 @@ public class AbrigoService {
     public void listarAbrigos() throws IOException, InterruptedException {
         HttpResponse<String> response = this.client.handleRequest("http://localhost:8080/abrigos", "GET","");
         String responseBody = response.body();
-        JsonArray jsonArray = JsonParser.parseString(responseBody).getAsJsonArray();
+        Abrigo[] abrigos = new ObjectMapper().readValue(responseBody, Abrigo[].class);
         System.out.println("Abrigos cadastrados:");
-        for (JsonElement element : jsonArray) {
-            JsonObject jsonObject = element.getAsJsonObject();
-            long id = jsonObject.get("id").getAsLong();
-            String nome = jsonObject.get("nome").getAsString();
+        for (Abrigo abrigo : abrigos) {
+            
+            long id = abrigo.getId();
+            String nome = abrigo.nome;
             System.out.println(id + " - " + nome);
         }
     }
