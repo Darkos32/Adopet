@@ -14,13 +14,18 @@ import com.google.gson.JsonParser;
 import br.com.alura.client.ClientHTTP;
 
 public class PetsService {
+    ClientHTTP client;
+
+    public PetsService(ClientHTTP client) {
+        this.client = client;
+    }
     public  void listarPets() throws IOException, InterruptedException {
         System.out.println("Digite o id ou nome do abrigo:");
         String idOuNome = new Scanner(System.in).nextLine();
 
         String uri = "http://localhost:8080/abrigos/" + idOuNome + "/pets";
     
-        HttpResponse<String> response = ClientHTTP.handleRequest(uri, "GET", "");
+        HttpResponse<String> response = this.client.handleRequest(uri, "GET", "");
         int statusCode = response.statusCode();
         if (statusCode == 404 || statusCode == 500) {
             System.out.println("ID ou nome não cadastrado!");
@@ -76,7 +81,7 @@ public class PetsService {
             String uri = "http://localhost:8080/abrigos/" + idOuNome + "/pets";
             
 
-            HttpResponse<String> response = ClientHTTP.handleRequest(uri, "POST", json.toString());
+            HttpResponse<String> response = this.client.handleRequest(uri, "POST", json.toString());
             int statusCode = response.statusCode();
             String responseBody = response.body();
             if (statusCode == 200) {

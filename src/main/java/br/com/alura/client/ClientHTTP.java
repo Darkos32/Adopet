@@ -7,8 +7,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 public class ClientHTTP {
-        public static HttpResponse<String> handleRequest(String uri, String method, String body) throws IOException, InterruptedException {
-        HttpClient client = HttpClient.newHttpClient();
+    HttpClient client = HttpClient.newHttpClient();
+
+    public HttpResponse<String> handleRequest(String uri, String method, String body)         throws IOException, InterruptedException {
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(uri))

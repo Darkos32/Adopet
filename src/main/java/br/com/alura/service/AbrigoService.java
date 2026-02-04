@@ -1,6 +1,7 @@
 package br.com.alura.service;
 
 import java.io.IOException;
+import java.lang.management.ThreadInfo;
 import java.net.http.HttpResponse;
 import java.util.Scanner;
 
@@ -12,8 +13,12 @@ import com.google.gson.JsonParser;
 import br.com.alura.client.ClientHTTP;
 
 public class AbrigoService {
+    ClientHTTP client;
+    public AbrigoService(ClientHTTP client) {
+        this.client = client;
+    }
     public void listarAbrigos() throws IOException, InterruptedException {
-        HttpResponse<String> response = ClientHTTP.handleRequest("http://localhost:8080/abrigos", "GET","");
+        HttpResponse<String> response = this.client.handleRequest("http://localhost:8080/abrigos", "GET","");
         String responseBody = response.body();
         JsonArray jsonArray = JsonParser.parseString(responseBody).getAsJsonArray();
         System.out.println("Abrigos cadastrados:");
@@ -38,7 +43,7 @@ public class AbrigoService {
         json.addProperty("telefone", telefone);
         json.addProperty("email", email);
 
-        HttpResponse<String> response = ClientHTTP.handleRequest("http://localhost:8080/abrigos", "GET", json.toString());
+        HttpResponse<String> response = this.client.handleRequest("http://localhost:8080/abrigos", "GET", json.toString());
         int statusCode = response.statusCode();
         String responseBody = response.body();
         if (statusCode == 200) {

@@ -1,18 +1,8 @@
 package br.com.alura;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.util.Scanner;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+
+import java.util.Scanner;
 
 import br.com.alura.client.ClientHTTP;
 import br.com.alura.service.AbrigoService;
@@ -21,8 +11,10 @@ import br.com.alura.service.PetsService;
 public class AdopetConsoleApplication {
 
     public static void main(String[] args) {
-        AbrigoService abrigoService = new AbrigoService();
-        PetsService petsService = new PetsService();
+        ClientHTTP client = new ClientHTTP();
+        AbrigoService abrigoService = new AbrigoService(client);
+        PetsService petsService = new PetsService(client);
+
         System.out.println("##### BOAS VINDAS AO SISTEMA ADOPET CONSOLE #####");
         try {
             int opcaoEscolhida = 0;
