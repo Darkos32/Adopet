@@ -1,12 +1,12 @@
 package br.com.alura.domain;
 
 public class Pet {
-    public final long id;
+    
     public final String nome, tipo, raca;
     public final int idade;
 
-    public Pet(long id, String nome, String tipo, String raca, int idade) {
-        this.id = id;
+    public Pet( String nome, String tipo, String raca, int idade) {
+        
         this.nome = nome;
         this.tipo = tipo;
         this.raca = raca;
