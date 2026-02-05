@@ -20,7 +20,7 @@ public class ClientHTTP {
                 .method(method, HttpRequest.BodyPublishers.ofString(jsonParser.toJson(body).toString()))
                 .build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        System.out.println(HttpRequest.BodyPublishers.ofString(jsonParser.toJson(body).toString()));
+        
         return response;
     }
 
