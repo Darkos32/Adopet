@@ -7,6 +7,10 @@ public class Pet {
     private float peso;
     private long id;
 
+    public Pet() {
+        
+    }
+
     public Pet(String nome, String tipo, String raca, int idade, String cor, float peso) {
 
         this.nome = nome;
