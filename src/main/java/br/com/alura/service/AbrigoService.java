@@ -41,7 +41,7 @@ public class AbrigoService {
 
         Abrigo abrigo = new Abrigo(nome, telefone, email);
 
-        HttpResponse<String> response = this.client.handleRequest("http://localhost:8080/abrigos", "GET", abrigo);
+        HttpResponse<String> response = this.client.handleRequest("http://localhost:8080/abrigos", "POST", abrigo);
         int statusCode = response.statusCode();
         String responseBody = response.body();
         if (statusCode == 200) {
