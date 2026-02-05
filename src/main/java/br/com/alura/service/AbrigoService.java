@@ -22,13 +22,18 @@ public class AbrigoService {
         HttpResponse<String> response = this.client.handleRequest("http://localhost:8080/abrigos", "GET","");
         String responseBody = response.body();
         Abrigo[] abrigos = new ObjectMapper().readValue(responseBody, Abrigo[].class);
-        System.out.println("Abrigos cadastrados:");
-        for (Abrigo abrigo : abrigos) {
-            
-            long id = abrigo.getId();
-            String nome = abrigo.getNome();
-            System.out.println(id + " - " + nome);
+        if (abrigos.length !=0) {
+            System.out.println("Abrigos cadastrados:");
+            for (Abrigo abrigo : abrigos) {
+
+                long id = abrigo.getId();
+                String nome = abrigo.getNome();
+                System.out.println(id + " - " + nome);
+            }    
+        } else {
+            System.out.println("Não há abrigos cadastrados.");
         }
+        
     }
 
     public  void cadastrarAbrigo() throws IOException, InterruptedException {
