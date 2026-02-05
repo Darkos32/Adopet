@@ -54,4 +54,9 @@ public class Abrigo {
         this.telefone = telefone;
     }
 
+    @Override
+    public String toString() {
+        return "\"nome\":\""+this.nome+"\",\"telefone\":\""+this.telefone+"\",\"email\":\""+this.email+"\"";
+    }
+
 }
