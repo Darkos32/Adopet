@@ -21,7 +21,7 @@ public class AbrigoServiceTest {
     private Abrigo abrigo = new Abrigo("Teste", "61981880392", "abrigo_alura@gmail.com");
 
     @Test
-    public void verificarListarAbrigos() throws IOException, InterruptedException {
+    public void verificarListarAbrigosComRetorno() throws IOException, InterruptedException {
             abrigo.setId(0L);
             String expectedAbrigosCadastrados = "Abrigos cadastrados:";
             String expectedIdENome = "0 - Teste";
