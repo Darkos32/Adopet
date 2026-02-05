@@ -4,16 +4,12 @@ package br.com.alura;
 
 import java.util.Scanner;
 
-import br.com.alura.client.ClientHTTP;
-import br.com.alura.service.AbrigoService;
-import br.com.alura.service.PetsService;
+
 
 public class AdopetConsoleApplication {
-
+    
     public static void main(String[] args) {
-        ClientHTTP client = new ClientHTTP();
-        AbrigoService abrigoService = new AbrigoService(client);
-        PetsService petsService = new PetsService(client);
+        CommandExecutor executor = new CommandExecutor();            
 
         System.out.println("##### BOAS VINDAS AO SISTEMA ADOPET CONSOLE #####");
         try {
@@ -30,13 +26,13 @@ public class AdopetConsoleApplication {
                 opcaoEscolhida = Integer.parseInt(textoDigitado);
 
                 if (opcaoEscolhida == 1) {
-                    abrigoService.listarAbrigos();
+                    executor.executeCommand(new ListarAbrigosCommand());
                 } else if (opcaoEscolhida == 2) {
-                    abrigoService.cadastrarAbrigo();
+                    executor.executeCommand(new CadastrarAbrigoCommand());
                 } else if (opcaoEscolhida == 3) {
-                    petsService.listarPets();
+                    executor.executeCommand(new ListarPetsCommand());
                 } else if (opcaoEscolhida == 4) {
-                    petsService.importarPets();
+                    executor.executeCommand(new ImportarPetsCommand());
 
                 } else if (opcaoEscolhida == 5) {
                     break;
