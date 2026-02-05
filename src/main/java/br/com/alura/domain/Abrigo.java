@@ -1,13 +1,13 @@
 package br.com.alura.domain;
 
 public class Abrigo {
-    public final String nome, telefone, endereco;
+    public final String nome, telefone, email;
     private long id;
 
-    public Abrigo(String nome, String telefone, String endereco) {
+    public Abrigo(String nome, String telefone, String email) {
         this.nome = nome;
         this.telefone = telefone;
-        this.endereco = endereco;
+        this.email = email;
     }
     
     public long getId() {
