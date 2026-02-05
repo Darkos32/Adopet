@@ -26,7 +26,7 @@ public class AbrigoService {
         for (Abrigo abrigo : abrigos) {
             
             long id = abrigo.getId();
-            String nome = abrigo.nome;
+            String nome = abrigo.getNome();
             System.out.println(id + " - " + nome);
         }
     }
