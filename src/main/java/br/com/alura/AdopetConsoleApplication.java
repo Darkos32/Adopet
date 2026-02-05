@@ -24,21 +24,25 @@ public class AdopetConsoleApplication {
 
                 String textoDigitado = new Scanner(System.in).nextLine();
                 opcaoEscolhida = Integer.parseInt(textoDigitado);
-
-                if (opcaoEscolhida == 1) {
-                    executor.executeCommand(new ListarAbrigosCommand());
-                } else if (opcaoEscolhida == 2) {
-                    executor.executeCommand(new CadastrarAbrigoCommand());
-                } else if (opcaoEscolhida == 3) {
-                    executor.executeCommand(new ListarPetsCommand());
-                } else if (opcaoEscolhida == 4) {
-                    executor.executeCommand(new ImportarPetsCommand());
-
-                } else if (opcaoEscolhida == 5) {
-                    break;
-                } else {
-                    System.out.println("NÚMERO INVÁLIDO!");
-                    opcaoEscolhida = 0;
+                switch (opcaoEscolhida) {
+                    case 1:
+                        executor.executeCommand(new ListarAbrigosCommand());    
+                        break;
+                    case 2:
+                        executor.executeCommand(new CadastrarAbrigoCommand());
+                        break;
+                    case 3:
+                        executor.executeCommand(new ListarPetsCommand());
+                        break;
+                    case 4:
+                        executor.executeCommand(new ImportarPetsCommand());
+                        break;
+                    case 5:
+                        break;
+                    default:
+                        System.out.println("NÚMERO INVÁLIDO!");
+                        opcaoEscolhida = 5;
+                        break;
                 }
             }
             System.out.println("Finalizando o programa...");
