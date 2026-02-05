@@ -22,23 +22,44 @@ public class AbrigoServiceTest {
 
     @Test
     public void verificarListarAbrigosComRetorno() throws IOException, InterruptedException {
-            abrigo.setId(0L);
-            String expectedAbrigosCadastrados = "Abrigos cadastrados:";
-            String expectedIdENome = "0 - Teste";
+        abrigo.setId(0L);
+        String expectedAbrigosCadastrados = "Abrigos cadastrados:";
+        String expectedIdENome = "0 - Teste";
 
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            PrintStream printStream = new PrintStream(baos);
-            System.setOut(printStream);
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+        System.setOut(printStream);
 
-            when(response.body()).thenReturn("[{" + abrigo.toString() + "}]");
-            when(client.handleRequest(anyString(),anyString(),anyString())).thenReturn(response);
-            abrigoService.listarAbrigos();
+        when(response.body()).thenReturn("[{" + abrigo.toString() + "}]");
+        when(client.handleRequest(anyString(), anyString(), anyString())).thenReturn(response);
+        abrigoService.listarAbrigos();
 
-            String[] lines = baos.toString().split(System.lineSeparator());
-            String actualAbrigosCadastrados = lines[0];
-            String actualIdENome = lines[1];
+        String[] lines = baos.toString().split(System.lineSeparator());
+        String actualAbrigosCadastrados = lines[0];
+        String actualIdENome = lines[1];
 
-            Assertions.assertEquals(expectedAbrigosCadastrados, actualAbrigosCadastrados);
-            Assertions.assertEquals(expectedIdENome, actualIdENome);
+        Assertions.assertEquals(expectedAbrigosCadastrados, actualAbrigosCadastrados);
+        Assertions.assertEquals(expectedIdENome, actualIdENome);
+    }
+    
+    @Test
+    public void verificarListarAbrigosSemRetorno() throws IOException, InterruptedException {
+
+        String expected = "Não há abrigos cadastrados.";
+
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+        System.setOut(printStream);
+
+        when(response.body()).thenReturn("[]");
+        when(client.handleRequest(anyString(), anyString(), anyString())).thenReturn(response);
+        abrigoService.listarAbrigos();
+
+        String[] lines = baos.toString().split(System.lineSeparator());
+        String actual = lines[0];
+
+
+        Assertions.assertEquals(expected, actual);
+
     }
 }
