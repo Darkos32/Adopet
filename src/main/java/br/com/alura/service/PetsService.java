@@ -38,10 +38,10 @@ public class PetsService {
         System.out.println("Pets cadastrados:");
         for (Pet pet : pets) {
             long id = pet.getId();
-            String tipo = pet.tipo;
-            String nome = pet.nome;
-            String raca = pet.raca;
-            int idade = pet.idade;
+            String tipo = pet.getTipo();
+            String nome = pet.getNome();
+            String raca = pet.getRaca();
+            int idade = pet.getIdade();
             System.out.println(id + " - " + tipo + " - " + nome + " - " + raca + " - " + idade + " ano(s)");
         }
     }
